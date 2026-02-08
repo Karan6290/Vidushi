@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Vidushi ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffe6ec, #fff5f7);
+  color: #333;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.hero {
+  background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.9)), url('photo1.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  background: #ff4d6d;
+  color: white;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.story {
+  background: white;
+}
+
+.story p {
+  max-width: 520px;
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+.gallery {
+  background: #fff5f7;
+}
+
+.gallery img {
+  width: 90%;
+  max-width: 400px;
+  border-radius: 20px;
+  margin: 10px 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.countdown {
+  background: white;
+}
+
+.timer {
+  font-size: 1.8rem;
+  margin-top: 15px;
+  color: #ff4d6d;
+}
+
+.proposal {
+  background: linear-gradient(135deg, #ffd1dc, #fff);
+}
+
+.proposal h1 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.yes {
+  background: #ff4d6d;
+}
+
+.no {
+  background: #999;
+}
+
+.hidden {
+  display: none;
+}
+
+#finalMessage {
+  font-size: 1.6rem;
+  margin-top: 20px;
+  color: #ff4d6d;
+}
+
+.hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Music -->
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<div class="hearts" id="hearts"></div>
+
+<section class="hero">
+  <h1>Vidushi ❤️</h1>
+  <p>From the moment you came into my life, everything felt right.</p>
+  <button onclick="startExperience()">Tap to Continue</button>
+</section>
+
+<section class="story">
+  <h2>Our Story</h2>
+  <p>
+    Every love story is beautiful, but ours is my favorite. From laughter to long talks,
+    from small moments to big dreams — every memory with you made my life brighter.
+    You are my peace, my happiness, and my forever.
+  </p>
+</section>
+
+<section class="gallery">
+  <h2>Our Memories ❤️</h2>
+  <img src="photo1.jpg" alt="Memory 1">
+  <img src="photo2.jpg" alt="Memory 2">
+</section>
+
+<section class="countdown">
+  <h2>Counting Days Until Our Forever</h2>
+  <div class="timer" id="timer"></div>
+</section>
+
+<section class="proposal">
+  <h1>Vidushi, Will You Marry Me? 💍</h1>
+  <div class="buttons" id="proposalButtons">
+    <button class="yes" onclick="sayYes()">Yes ❤️</button>
+    <button class="no" onclick="moveNo(this)">No 😄</button>
+  </div>
+  <div id="finalMessage" class="hidden">
+    You just made me the happiest person alive ❤️
+  </div>
+</section>
+
+<script>
+function startExperience() {
+  document.getElementById('bgMusic').play();
+  window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+}
+
+function sayYes() {
+  document.getElementById('proposalButtons').style.display = 'none';
+  document.getElementById('finalMessage').classList.remove('hidden');
+  createHearts();
+}
+
+function moveNo(btn) {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function createHearts() {
+  const hearts = document.getElementById('hearts');
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.innerHTML = '❤️';
+    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+    hearts.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+
+// 31 Day Countdown
+const countdownDays = 31;
+const endDate = new Date().getTime() + countdownDays * 24 * 60 * 60 * 1000;
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const distance = endDate - now;
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById('timer').innerHTML =
+    days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+}, 1000);
+</script>
+
+</body>
+</html>
